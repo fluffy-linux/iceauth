@@ -270,6 +270,18 @@ static char *skip_nonspace (register char *s)
     return s;
 }
 
+#ifndef HAVE_REALLOCARRAY
+static inline void *
+reallocarray(void *optr, size_t nmemb, size_t size)
+{
+    if ((nmemb > 0) && (SIZE_MAX / nmemb < size)) {
+        errno = ENOMEM;
+        return NULL;
+    }
+    return realloc(optr, size * nmemb);
+}
+#endif
+
 static char **split_into_words (  /* argvify string */
     char *src,
     int *argcp)
@@ -300,7 +312,7 @@ static char **split_into_words (  /* argvify string */
 	if (cur == total) {
 	    char **prevargv = argv;
 	    total += WORDSTOALLOC;
-	    argv = (char **) realloc (argv, total * sizeof (char *));
+	    argv = reallocarray (argv, total, sizeof (char *));
 	    if (!argv) {
 		free (prevargv);
 		return NULL;
