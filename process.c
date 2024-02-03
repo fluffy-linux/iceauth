@@ -292,7 +292,7 @@ static char **split_into_words (  /* argvify string */
     int cur, total;
 
     *argcp = 0;
-#define WORDSTOALLOC 4			/* most lines are short */
+#define WORDSTOALLOC 6			/* most lines are short */
     argv = (char **) malloc (WORDSTOALLOC * sizeof (char *));
     if (!argv) return NULL;
     cur = 0;
