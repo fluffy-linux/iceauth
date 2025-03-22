@@ -30,12 +30,12 @@ iceauth \- ICE authority file utility
 [ \fB\-f\fP \fIauthfile\fP ] [ \fB\-vqibuV\fP ] [ \fIcommand arg ...\fP ]
 .SH DESCRIPTION
 .PP
-The \fIiceauth\fP program is used to edit and display the authorization
+The \fBiceauth\fP program is used to edit and display the authorization
 information used in connecting with ICE.  This program is usually
 used to extract authorization records from one machine and merge them in on
 another (as is the case when using remote logins or granting access to
 other users).  Commands (described below) may be entered interactively,
-on the \fIiceauth\fP command line, or in scripts.
+on the \fBiceauth\fP command line, or in scripts.
 .SH OPTIONS
 .PP
 \fB\-f\fP \fIauthfile\fP  Name of the authority file to use. Will default to
@@ -51,11 +51,15 @@ on the \fIiceauth\fP command line, or in scripts.
 .PP
 \fB\-u\fP           Print basic usage instructions
 .PP
+\fB\--help\fP       Print basic usage instructions
+.PP
 \fB\-V\fP           Print version and exit
+.PP
+\fB\--version\fP    Print version and exit
 .PP
 .SH USAGE
 .PP
-When \fIiceauth\fP is run it will allow the following set of commands
+When \fBiceauth\fP is run it will allow the following set of commands
 to be entered interactively or in scripts.
 .PP
 \fB?\fP
