@@ -25,7 +25,7 @@
 project(
   'iceauth',
   'c',
-  version: '1.0.10',
+  version: '1.0.11',
   license: 'MIT-open-group',
   license_files: 'COPYING',
   meson_version: '>= 1.1.0',
